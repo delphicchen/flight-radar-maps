@@ -100,8 +100,8 @@ python tools/make_tiles.py --out ../flight-radar-maps
 # (the 9 MB county file is not in the firmware repo — fetch it into the cache first)
 curl -Lo tools/cache/twcounty2010.geojson \
   https://raw.githubusercontent.com/g0v/twgeojson/master/json/twCounty2010.geo.json
-python tools/make_tiles.py --out ../flight-radar-maps --cells N20E120,N20E110 \
-    --add-geojson tools/cache/twcounty2010.geojson \
+python tools/make_tiles.py --out ../flight-radar-maps --cells N20E120,N20E110 --states \
+    --add-geojson tools/cache/twcounty2010.geojson:3 \
     --airspace-geojson tools/taiwan_airspace.geojson --min-airport small
 ```
 
